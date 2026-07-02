@@ -1200,14 +1200,48 @@
     const pre = document.getElementById('preloader');
     const bar = document.getElementById('lwBar');
     const typedEl = document.getElementById('lwTyped');
+    const h1 = document.querySelector('h1.name-effect');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if(h1 && !reduced) h1.innerHTML = ""; // Clear initially for typing effect
+
     if(!pre) return;
     const fullText = "loading Haryni's world...";
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function typeName(){
+      if(!h1) return;
+      const text1 = "Haryni";
+      const text2 = "Subramanian";
+      let idx1 = 0, idx2 = 0, current = "";
+      
+      function typeChar(){
+        if(idx1 < text1.length){
+          current += text1.charAt(idx1);
+          h1.innerHTML = current + '<span style="opacity:0.6">|</span>';
+          idx1++;
+          setTimeout(typeChar, 80);
+        } else if (idx1 === text1.length){
+          current += "<br>";
+          h1.innerHTML = current + '<span style="opacity:0.6">|</span>';
+          idx1++;
+          setTimeout(typeChar, 80);
+        } else if(idx2 < text2.length){
+          current += text2.charAt(idx2);
+          h1.innerHTML = current + '<span style="opacity:0.6">|</span>';
+          idx2++;
+          setTimeout(typeChar, 80);
+        } else {
+          h1.innerHTML = current;
+        }
+      }
+      typeChar();
+    }
 
     function finish(){
       pre.classList.add('hidden');
       document.body.classList.remove('loading');
       setTimeout(()=> pre.remove(), 650);
+      if(!reduced) setTimeout(typeName, 300);
     }
 
     if(reduced){
@@ -1218,11 +1252,11 @@
     }
 
     let i = 0;
-    (function typeChar(){
+    (function typeCharLoader(){
       if(i <= fullText.length){
         typedEl.textContent = fullText.slice(0, i);
         i++;
-        setTimeout(typeChar, 32);
+        setTimeout(typeCharLoader, 32);
       }
     })();
 
