@@ -87,6 +87,19 @@
     margin-bottom:14px;
   }
 
+  .name-effect {
+    background: linear-gradient(90deg, var(--pink-deep), #ff9a9e, var(--pink-deep));
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: shine 3s linear infinite;
+    display: inline-block;
+  }
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
   a{ color:inherit; text-decoration:none; }
   img{ max-width:100%; display:block; }
   section{ padding:120px 24px 40px; position:relative; }
@@ -724,9 +737,9 @@
   <div class="wrap hero-grid" id="heroGrid">
     <div class="reveal in" id="heroText">
       <span class="eyebrow">&lt;/&gt; hello world</span>
-      <h1>Haryni<br>Subramanian</h1>
+      <h1 class="name-effect">Haryni<br>Subramanian</h1>
       <p class="tagline">Full-Stack Developer &amp; Machine Learning Enthusiast</p>
-      <p class="intro">A collaborative team player who loves turning real-world problems into thoughtful, AI-powered solutions — one commit (and one cup of chai) at a time.</p>
+      <p class="intro">A collaborative team player who loves turning real-world problems into thoughtful, AI-powered solutions — one commit (and one cup of coffee) at a time.</p>
       <div class="cta-row">
         <a href="#projects" class="btn-cta">View My Projects ✨</a>
         <a href="#contact" class="btn-ghost">Say Hi</a>
@@ -986,7 +999,7 @@
   <div class="wrap reveal">
     <span class="eyebrow">📬 get in touch</span>
     <h2>Let's build<br>something together</h2>
-    <p class="sub">Open to collaborations, internships, and good ideas over chai.</p>
+    <p class="sub">Open to collaborations, internships, and good ideas over coffee.</p>
     <div class="social-link-grid">
       <a class="slc" href="https://github.com/Haryni" target="_blank" rel="noopener" aria-label="GitHub" style="--slc-color:#FF7FAE">
         <div class="slc-head"><span class="slc-head-label">[GIT SHELL: ACTIVE]</span><span class="slc-online">ONLINE SYNC</span></div>
@@ -1028,7 +1041,7 @@
           <span class="slc-handle">haryni13@gmail.com</span>
           <span class="slc-name">EMAIL</span>
           <span class="slc-badge">Direct Message</span>
-          <p class="slc-desc">Open to collaborations, internships, and good ideas over chai. Drop a line anytime!</p>
+          <p class="slc-desc">Open to collaborations, internships, and good ideas over coffee. Drop a line anytime!</p>
         </div>
         <div class="slc-foot"><span class="slc-foot-left">CONNECTION GRID</span><span class="slc-foot-right">VERIFIED LINK</span></div>
       </a>
